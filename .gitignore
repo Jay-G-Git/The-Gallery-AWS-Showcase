@@ -1,0 +1,11 @@
+node_modules/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+.env*
+*.log
+# never commit real business data or keys
+*.xlsx
+service-account*.json

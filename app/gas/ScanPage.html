@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:0 auto;padding:16px}input,button{font-size:16px;padding:10px;width:100%;margin:6px 0}</style>
+</head>
+<body>
+<h2>Example page</h2>
+<p>Stand-in for the business's private scan page. Same pattern: the page calls server functions with <code>google.script.run</code>.</p>
+<input id="q" placeholder="Search inventory" oninput="search()">
+<pre id="out"></pre>
+<script>
+function search() {
+  google.script.run.withSuccessHandler(function (list) {
+    document.getElementById('out').textContent = list.map(function (p) { return p.item + ' · ' + p.size + ' · $' + p.paid; }).join('\n');
+  }).inventorySearch(document.getElementById('q').value);
+}
+</script>
+</body>
+</html>
