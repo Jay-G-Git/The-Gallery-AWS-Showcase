@@ -39,9 +39,7 @@ Cognito sign-in · Secrets Manager · CloudWatch · Terraform · GitHub Actions 
 
 ## How I built it
 
-<!-- Write this part yourself: why you started the migration, what you decided vs. what Claude Code
-     implemented, what broke along the way (e.g. the OIDC subject format, the us-east-2 bucket), and what
-     you'd do next. A few honest sentences beat a long section. -->
+The Gallery's staff app ran on Google Apps Script with no login, so anyone with the link could open it, and some features had broken over time. I wanted to move it to AWS without changing the owner's pricing and grading rules, so I decided to keep the Google Sheet as the database and run the existing code instead of rewriting it.
 
 ## Run it
 
